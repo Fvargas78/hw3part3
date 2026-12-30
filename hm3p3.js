@@ -1,30 +1,47 @@
-$(".tooltip").tooltip();
 
-$(document).ready(function() {
-    $("#temp_conversion").validate({
-        rules:
-            {
-                temperature: {required: true, number: true},
-            }
-    });
-})
+// Temperature Converter
 
-function calFahrenheit() {
-    if ($("#temp_conversion").valid()) {
-        let celsius, fahrenheit;
+function convertTemperature(direction) {
 
-        celsius = document.getElementById("temperature").value;
-        fahrenheit = (9/5 * celsius) + 32;
-        document.getElementById("results").value = parseInt(fahrenheit) + " degrees Fahrenheit";
+    const input = document.getElementById("temperature").value;
+    const results = document.getElementById("results");
+
+    // Validate input
+
+    if (input.trim() === "" || !Number.isFinite(Number(input))) {
+        results.value = "Please enter a valid temperature.";
+        return;
     }
+
+    const temperature = Number(input);
+
+    let converted;
+    let unit;
+
+    // Perform temperature conversion
+
+    if (direction === "fahrenheit") {
+
+        converted = (temperature * 9 / 5) + 32;
+        unit = "°F";
+
+    } else {
+
+        converted = (temperature - 32) * 5 / 9;
+        unit = "°C";
+
+    }
+
+    // Display results
+
+    results.value = `${converted.toFixed(2)} ${unit}`;
 }
 
-function calCelsius() {
-    if ($("#temp_conversion").valid()) {
-        let celsius, fahrenheit;
+// Reset the converter
 
-        fahrenheit = document.getElementById("temperature").value;
-        celsius = 5/9 * (fahrenheit - 32);
-        document.getElementById("results").value = parseInt(celsius) + " degrees Celsius";
-    }
+function resetConverter() {
+
+    document.getElementById("temperature").value = "";
+    document.getElementById("results").value = "";
+
 }
