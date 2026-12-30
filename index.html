@@ -1,52 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Student webpage containing homework 3, part 3.">
-    <title>Homework 3: Part 2</title>
-    <link rel="stylesheet" href="style3.css"/>
-    <link rel="stylesheet" href="style3_part3.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;1,100;1,400&display=swap" rel="stylesheet">
-    <script src="hm3p3.js" async></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.13.1/jquery.validate.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive Celsius and Fahrenheit temperature converter built with JavaScript.">
 
+    <title>Temperature Converter | Fabricio Vargas</title>
+
+    <link rel="stylesheet" href="style3.css">
+    <script src="hm3p3.js" defer></script>
 </head>
+
 <body>
 
-<h1>CNIT 133 Homework 3 - Functions: Part 3</h1>
-<ul class = "parts">
-    <li><a href = "https://fvargas78.github.io/hw3part1/">Part 1</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part2/">Part 2</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part3/">Part 3</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part4/">Part 4</a></li>
-</ul>
-    <ul class="nav">
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw1/">Home</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw2/">Homework2</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw3/">Homework3</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw4/">Homework4</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw5/">Homework5</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw6/">Homework6</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw7/">Homework7</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw8/">Homework8</a></li>
-    </ul>
+    <header>
+        <h1>Temperature Converter</h1>
+        <p>Convert between Celsius and Fahrenheit</p>
+    </header>
 
-<h3>Temperature Conversion</h3>
-    <div id="temperature_content">
-        <form id="temp_conversion" name="temp_conversion">
-            <label for="temperature">Temperature: </label>
-            <input type="number" name="temperature" id="temperature" class="tooltip"
-                   title="Please enter the temperature value you want to convert."/><br><br>
+    <nav>
+        <a href="https://fvargas78.github.io/portfolio/">
+            Back to Portfolio
+        </a>
 
-            <input type="button" value="Celsius to Fahrenheit" class="submit" onclick="calFahrenheit()"/>
-            <input type="button" value="Fahrenheit to Celsius" class="submit" onclick="calCelsius()"/><br><br>
-            <input type="button" value="Reset" id="reset" onclick="location.reload()"/><br><br>
+        <a href="https://fvargas78.github.io/hw3/">
+            All JavaScript Applications
+        </a>
+    </nav>
 
-            <textarea id="results" placeholder="Your result will be displayed here." readonly></textarea>
-        </form>
-    </div>
+    <main class="container">
+
+        <section class="calculator-card">
+
+            <h2>Convert Temperature</h2>
+
+            <p>Select a conversion direction and enter a temperature below.</p>
+
+            <form id="temp_conversion"
+                  onsubmit="event.preventDefault(); convertTemperature(document.getElementById('direction').value);">
+
+                <div class="form-group">
+
+                    <label for="direction">Conversion Direction</label>
+
+                    <select id="direction" name="direction">
+                        <option value="fahrenheit">
+                            Celsius to Fahrenheit
+                        </option>
+
+                        <option value="celsius">
+                            Fahrenheit to Celsius
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="temperature">Temperature</label>
+
+                    <input type="number"
+                           id="temperature"
+                           name="temperature"
+                           step="any"
+                           placeholder="Enter temperature"
+                           required>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn">
+                        Convert
+                    </button>
+
+                    <button type="reset" class="btn-secondary">
+                        Reset
+                    </button>
+
+                </div>
+
+                <div class="result-section">
+
+                    <label for="results">Converted Temperature</label>
+
+                    <textarea id="results"
+                              rows="2"
+                              placeholder="Your result will appear here"
+                              readonly
+                              aria-live="polite"></textarea>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Fabricio Vargas | Web Development Portfolio</p>
+    </footer>
+
 </body>
 </html>
